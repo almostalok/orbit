@@ -3,7 +3,8 @@ import { Link, useLocation } from 'react-router-dom';
 import { OrbitLogo } from './OrbitLogo';
 
 const NAV_ITEMS = [
-  { to: '/', label: 'Leaderboard' },
+  { to: '/', label: 'Overview' },
+  { to: '/leaderboard', label: 'Leaderboard' },
   { to: '/compare', label: 'Compare' },
   { to: '/import', label: 'Import & Sync' },
   { to: '/scoring', label: 'Weights & Shortlists' },
@@ -39,20 +40,28 @@ export function Layout({ children }: { children: ReactNode }) {
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [mobileMenuOpen]);
 
+  const isLanding = location.pathname === '/';
+
   const isNavActive = (to: string): boolean => {
     if (to === '/') {
-      return location.pathname === '/' || location.pathname.startsWith('/students/');
+      return location.pathname === '/';
+    }
+    if (to === '/leaderboard') {
+      return (
+        location.pathname.startsWith('/leaderboard') ||
+        location.pathname.startsWith('/students/')
+      );
     }
     return location.pathname.startsWith(to);
   };
 
   return (
-    <div className="app-shell">
+    <div className={`app-shell ${isLanding ? 'app-shell-landing' : ''}`}>
       <a className="skip-link" href="#main-content">
         Skip to main content
       </a>
 
-      <header className="app-header">
+      <header className={`app-header ${isLanding ? 'app-header-landing' : ''}`}>
         <div className="header-inner">
           <Link to="/" className="brand-link">
             <OrbitLogo size={34} />
@@ -116,15 +125,21 @@ export function Layout({ children }: { children: ReactNode }) {
         </nav>
       </header>
 
-      <main id="main-content" className="main-content">
-        {children}
+      <main
+        id="main-content"
+        className={isLanding ? 'main-content-landing' : 'main-content'}
+      >
+        <div key={location.pathname} className="page-transition">
+          {children}
+        </div>
       </main>
 
       <footer className="app-footer">
         <div className="footer-inner">
           <span>Orbit Institutional Ledger: Coding, Academics, Extracurriculars &amp; Social Reach</span>
           <div className="footer-links">
-            <Link to="/">Leaderboard</Link>
+            <Link to="/">Overview</Link>
+            <Link to="/leaderboard">Leaderboard</Link>
             <Link to="/compare">Compare Candidates</Link>
             <Link to="/import">Import &amp; Live Sync</Link>
             <Link to="/scoring">Weights &amp; Shortlists</Link>

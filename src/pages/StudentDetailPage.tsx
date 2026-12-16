@@ -228,7 +228,7 @@ export function StudentDetailPage() {
     if (!id) return;
     try {
       await api.deleteStudent(id);
-      navigate('/');
+      navigate('/leaderboard');
     } catch (err) {
       setNotice({
         kind: 'error',
@@ -250,7 +250,7 @@ export function StudentDetailPage() {
       <div className="state-panel state-panel-error" role="alert">
         <p style={{ margin: 0, fontWeight: 600 }}>Unable to load student profile</p>
         <p style={{ margin: 0 }}>{error ?? 'Student record was not found.'}</p>
-        <Link to="/" className="btn">
+        <Link to="/leaderboard" className="btn">
           Back to Leaderboard
         </Link>
       </div>
@@ -267,7 +267,7 @@ export function StudentDetailPage() {
   return (
     <div>
       <div style={{ marginBottom: '1rem', display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', gap: '0.5rem' }}>
-        <Link to="/" className="btn btn-compact">
+        <Link to="/leaderboard" className="btn btn-compact">
           Back to Leaderboard
         </Link>
         <Link to={`/compare?ids=${encodeURIComponent(student.id)}`} className="btn btn-compact">

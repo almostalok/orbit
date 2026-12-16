@@ -131,7 +131,7 @@ export function ScoringPage() {
             extracurriculars, and social reach, and manage candidate shortlists.
           </p>
         </div>
-        <Link to="/?lens=custom" className="btn btn-primary">
+        <Link to="/leaderboard?lens=custom" className="btn btn-primary">
           Open Leaderboard With Custom Weights
         </Link>
       </div>
@@ -284,7 +284,7 @@ export function ScoringPage() {
                       </div>
                       <div style={{ display: 'flex', gap: '0.4rem' }}>
                         <Link
-                          to={`/?shortlistId=${encodeURIComponent(sl.id)}`}
+                          to={`/leaderboard?shortlistId=${encodeURIComponent(sl.id)}`}
                           className="btn btn-compact"
                         >
                           Filter ({members.length})

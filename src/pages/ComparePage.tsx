@@ -153,7 +153,7 @@ export function ComparePage() {
             activities, and social reach.
           </p>
         </div>
-        <Link to="/" className="btn">
+        <Link to="/leaderboard" className="btn">
           Back to Leaderboard
         </Link>
       </div>
