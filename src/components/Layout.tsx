@@ -122,7 +122,7 @@ export function Layout({ children }: { children: ReactNode }) {
 
       <footer className="app-footer">
         <div className="footer-inner">
-          <span>Orbit Institutional Ledger — Coding, Academics, Extracurriculars &amp; Social Reach</span>
+          <span>Orbit Institutional Ledger: Coding, Academics, Extracurriculars &amp; Social Reach</span>
           <div className="footer-links">
             <Link to="/">Leaderboard</Link>
             <Link to="/compare">Compare Candidates</Link>
