@@ -40,7 +40,7 @@ All foreground/background pairs are verified to satisfy WCAG AA (>= 4.5:1 normal
 
 ## Typography
 
-- **Headings & Student Display Names:** `'Source Serif 4', Georgia, serif` — gives institutional ledger gravitas and cleanly separates editorial titles from dense metrics.
+- **Headings & Student Display Names:** `'Source Serif 4', Georgia, serif` gives institutional ledger gravitas and cleanly separates editorial titles from dense metrics.
 - **UI, Filters & Tables:** `'IBM Plex Sans', system-ui, sans-serif` with `font-variant-numeric: tabular-nums` on all numeric cells so multi-digit columns align down to the pixel.
 - **Identifiers & Handles:** `'IBM Plex Mono', ui-monospace, monospace` restricted strictly to roll numbers (`CS23B014`), platform handles (`@handle`), and rank indices (`01`).
 

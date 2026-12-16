@@ -1040,7 +1040,7 @@ export function LeaderboardPage() {
                       >
                         {isPinned ? 'Shortlisted' : 'Shortlist'}
                       </button>
-                      <label className="checkbox-label" style={{ marginLeft: 'auto', minHeight: '36px' }}>
+                      <label className="checkbox-label" style={{ marginLeft: 'auto' }}>
                         <input
                           type="checkbox"
                           checked={isChecked}

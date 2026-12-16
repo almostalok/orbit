@@ -19,15 +19,19 @@ export function ImportSyncPage() {
 
   const [roster, setRoster] = useState<LeaderboardResponse | null>(null);
   const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState<string | null>(null);
   const [syncingId, setSyncingId] = useState<string | null>(null);
   const [syncMessage, setSyncMessage] = useState<string | null>(null);
   const [datasetBusy, setDatasetBusy] = useState(false);
 
   const loadRoster = useCallback(async () => {
     setLoading(true);
+    setLoadError(null);
     try {
       const res = await api.getLeaderboard({ sortBy: 'composite', sortDir: 'desc' });
       setRoster(res);
+    } catch (err) {
+      setLoadError(err instanceof Error ? err.message : 'Unable to load student roster.');
     } finally {
       setLoading(false);
     }
@@ -252,7 +256,17 @@ export function ImportSyncPage() {
           )}
 
           {loading && !roster ? (
-            <p className="student-meta">Loading student roster...</p>
+            <p className="student-meta" role="status">
+              Loading student roster...
+            </p>
+          ) : loadError ? (
+            <div className="state-panel state-panel-error" role="alert">
+              <p style={{ margin: 0, fontWeight: 600 }}>Unable to load student roster</p>
+              <p style={{ margin: 0, fontSize: '0.9rem' }}>{loadError}</p>
+              <button type="button" className="btn btn-compact" onClick={() => void loadRoster()}>
+                Retry
+              </button>
+            </div>
           ) : roster && roster.students.length === 0 ? (
             <p className="student-meta">
               No student profiles in the database yet. Import a CSV or load the sample dataset.

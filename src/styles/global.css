@@ -905,6 +905,16 @@ input:disabled,
   .profile-top-grid {
     grid-template-columns: 1fr;
   }
+
+  .table-wrap {
+    display: none;
+  }
+
+  .mobile-student-cards {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.9rem;
+  }
 }
 
 @media (max-width: 860px) {
@@ -924,12 +934,13 @@ input:disabled,
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .table-wrap {
-    display: none;
+  .mobile-student-cards {
+    grid-template-columns: 1fr;
   }
 
-  .mobile-student-cards {
-    display: flex;
+  .btn-compact {
+    min-height: 44px;
+    padding: 0.45rem 0.85rem;
   }
 }
 

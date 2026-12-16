@@ -9,6 +9,7 @@ export function ScoringPage() {
   const [students, setStudents] = useState<ScoredStudent[]>([]);
   const [shortlists, setShortlists] = useState<ShortlistSummary[]>([]);
   const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
   const [notice, setNotice] = useState<{ kind: 'success' | 'error'; text: string } | null>(null);
 
@@ -17,6 +18,7 @@ export function ScoringPage() {
 
   const loadData = useCallback(async () => {
     setLoading(true);
+    setLoadError(null);
     try {
       const [scoreRes, lbRes] = await Promise.all([
         api.getScoring(),
@@ -25,6 +27,10 @@ export function ScoringPage() {
       setWeights(scoreRes.weights);
       setStudents(lbRes.students);
       setShortlists(lbRes.shortlists);
+    } catch (err) {
+      setLoadError(
+        err instanceof Error ? err.message : 'Unable to load scoring weights and shortlists.',
+      );
     } finally {
       setLoading(false);
     }
@@ -99,6 +105,18 @@ export function ScoringPage() {
     return (
       <div className="state-panel" role="status">
         <p style={{ margin: 0, fontWeight: 600 }}>Loading scoring configuration and shortlists...</p>
+      </div>
+    );
+  }
+
+  if (loadError) {
+    return (
+      <div className="state-panel state-panel-error" role="alert">
+        <p style={{ margin: 0, fontWeight: 600 }}>Unable to load scoring configuration</p>
+        <p style={{ margin: 0 }}>{loadError}</p>
+        <button type="button" className="btn" onClick={() => void loadData()}>
+          Retry
+        </button>
       </div>
     );
   }
