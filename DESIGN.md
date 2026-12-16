@@ -1,12 +1,12 @@
 # Orbit Design Direction
 
-Reading this as: **College Talent Examination & Student Growth Ledger** for placement coordinators, academic deans, and engineering leads, in an **Editorial Academic Ledger** style, dial **ENERGY 1 / RHYTHM 2 / MOTION 1**.
+Reading this as: **College Talent Examination & Student Growth Ledger** for placement coordinators, academic deans, and engineering leads, in an **Editorial Academic Ledger + Sunlit Horizon Overview** family, dial **ENERGY 2 / RHYTHM 2 / MOTION 3 (Landing Overview)** and **ENERGY 1 / RHYTHM 2 / MOTION 2 (Workspace Routes)**.
 
 ## Dials
 
-- **ENERGY 1 (Calm):** High-clarity institutional authority. Information hierarchy leads with rank, verified numbers, and longitudinal deltas rather than visual noise.
-- **RHYTHM 2 (Balanced):** Structured tabular leaderboard paired with an asymmetric filter and lens bar; individual student pages alternate a high-level trajectory chart band with domain-specific ledgers (coding, academics & tests, extracurriculars, social reach).
-- **MOTION 1 (Restrained):** Hover states, focus rings, collapsible drawer transitions, and crisp tab switches only. Zero looping pulses, zero bouncing cards. All non-essential transitions respect `prefers-reduced-motion: reduce`.
+- **ENERGY 2 (Overview) / ENERGY 1 (Workspace):** Luminous sky-paper zenith (`#FAF8F2` -> `#DCEBFB` -> `#7FB8EE`) and sunlit campus meadow horizon (`#7CA25F`) on `/` transitioning seamlessly into calm institutional paper (`#F7F5F0`) on operational ledgers (`/leaderboard`, `/students/:id`, `/compare`, `/import`, `/scoring`).
+- **RHYTHM 2 (Balanced):** Alternating hero preview, asymmetric 5-signal domain workbench, high-contrast recessed trajectory band, and 4-workflow ledger cards on `/`.
+- **MOTION 3 (Overview) / MOTION 2 (Workspace):** Staggered hero fade-in choreography, scroll-triggered section reveals (`useReveal`), ambient cloud drift with explicit pause control (`R-39`), scroll parallax hills, SVG trajectory stroke-draw, and route cross-fades, all disabled cleanly under `prefers-reduced-motion: reduce`.
 
 ## Palette (2 Core Neutrals + 1 Deliberate Accent)
 

@@ -40,6 +40,11 @@ test('All light and dark mode theme token pairings pass WCAG AA contrast', () =>
     ['#B3261E', '#FCECEB', 4.5, 'light error text on status bg'],
     ['#727983', '#FFFFFF', 3.0, 'light control border on surface'],
     ['#727983', '#F7F5F0', 3.0, 'light control border on canvas'],
+    ['#16191D', '#FAF8F2', 4.5, 'light primary ink on sky zenith'],
+    ['#4B535E', '#FAF8F2', 4.5, 'light secondary ink on sky zenith'],
+    ['#B44324', '#FAF8F2', 4.5, 'light accent italic ink on sky zenith'],
+    ['#16191D', '#DCEBFB', 4.5, 'light primary ink on sky mid'],
+    ['#4B535E', '#DCEBFB', 4.5, 'light secondary ink on sky mid'],
   ];
 
   const darkPairs: Array<[string, string, number, string]> = [
@@ -53,6 +58,9 @@ test('All light and dark mode theme token pairings pass WCAG AA contrast', () =>
     ['#EA7A57', '#222730', 4.5, 'dark accent on recessed'],
     ['#EA7A57', '#2D211D', 4.5, 'dark accent on active tint'],
     ['#EA7A57', '#252A34', 4.5, 'dark accent on hover surface'],
+    ['#F2EFE9', '#172133', 4.5, 'dark primary ink on twilight sky mid'],
+    ['#B0B7C3', '#172133', 4.5, 'dark secondary ink on twilight sky mid'],
+    ['#EA7A57', '#172133', 4.5, 'dark accent ink on twilight sky mid'],
     ['#5FD39B', '#172B22', 4.5, 'dark success text on status bg'],
     ['#5FD39B', '#191D24', 4.5, 'dark success text on surface'],
     ['#F0B45A', '#2E2414', 4.5, 'dark caution text on status bg'],

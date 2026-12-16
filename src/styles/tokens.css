@@ -44,6 +44,21 @@
   --focus-ring: #16191D;
   --shadow-summary: 0 3px 12px rgba(22, 25, 29, 0.07);
   --shadow-float: 0 10px 28px rgba(22, 25, 29, 0.14);
+  --shadow-preview: 0 24px 64px rgba(17, 29, 46, 0.18);
+
+  /* Landing Sunlit Horizon Palette (Light Family) */
+  --sky-zenith: #FAF8F2;
+  --sky-mid: #DCEBFB;
+  --sky-horizon: #7FB8EE;
+  --cloud-core: #FFFFFF;
+  --cloud-mid: #EEF6FE;
+  --hill-far-top: #B8CFA6;
+  --hill-far-bottom: #8FB278;
+  --hill-mid-top: #7CA25F;
+  --hill-mid-bottom: #5B8147;
+  --hill-near-top: #C7D7B2;
+  --glass-pill-bg: rgba(255, 255, 255, 0.78);
+  --glass-pill-border: rgba(22, 25, 29, 0.14);
 }
 
 [data-theme='dark'] {
@@ -74,4 +89,19 @@
   --focus-ring: #F2EFE9;
   --shadow-summary: 0 4px 14px rgba(0, 0, 0, 0.30);
   --shadow-float: 0 12px 32px rgba(0, 0, 0, 0.45);
+  --shadow-preview: 0 28px 72px rgba(0, 0, 0, 0.56);
+
+  /* Landing Twilight Observatory Horizon (Dark Family) */
+  --sky-zenith: #111317;
+  --sky-mid: #172133;
+  --sky-horizon: #23385A;
+  --cloud-core: #2D405F;
+  --cloud-mid: #1B283F;
+  --hill-far-top: #20332C;
+  --hill-far-bottom: #182722;
+  --hill-mid-top: #1B2D26;
+  --hill-mid-bottom: #131E1B;
+  --hill-near-top: #182320;
+  --glass-pill-bg: rgba(25, 29, 36, 0.82);
+  --glass-pill-border: rgba(242, 239, 233, 0.18);
 }
