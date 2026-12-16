@@ -69,9 +69,9 @@ export function StudentGrowthChart({ snapshots }: { snapshots: GrowthSnapshot[] 
 
   const width = 620;
   const height = 220;
-  const leftPad = 56;
-  const rightPad = 24;
-  const topPad = 20;
+  const leftPad = 58;
+  const rightPad = 68;
+  const topPad = 24;
   const bottomPad = 36;
   const plotW = width - leftPad - rightPad;
   const plotH = height - topPad - bottomPad;
@@ -178,38 +178,45 @@ export function StudentGrowthChart({ snapshots }: { snapshots: GrowthSnapshot[] 
           />
         )}
 
-        {coords.map((pt) => (
-          <g key={pt.snap.id}>
-            <circle
-              cx={pt.x}
-              cy={pt.y}
-              r="5"
-              fill="var(--bg-surface)"
-              stroke="var(--accent)"
-              strokeWidth="2.5"
-            />
-            <text
-              x={pt.x}
-              y={pt.y - 10}
-              textAnchor="middle"
-              fill="var(--ink-primary)"
-              fontSize="11"
-              fontWeight="600"
-              fontFamily="var(--font-mono)"
-            >
-              {meta.format(pt.val)}
-            </text>
-            <text
-              x={pt.x}
-              y={height - 10}
-              textAnchor="middle"
-              fill="var(--ink-secondary)"
-              fontSize="11"
-            >
-              {pt.snap.periodLabel}
-            </text>
-          </g>
-        ))}
+        {coords.map((pt, idx) => {
+          const isLast = idx === coords.length - 1 && coords.length > 2;
+          const label =
+            pt.snap.periodLabel.length > 16
+              ? `${pt.snap.periodLabel.slice(0, 15)}…`
+              : pt.snap.periodLabel;
+          return (
+            <g key={pt.snap.id}>
+              <circle
+                cx={pt.x}
+                cy={pt.y}
+                r="5"
+                fill="var(--bg-surface)"
+                stroke="var(--accent)"
+                strokeWidth="2.5"
+              />
+              <text
+                x={pt.x}
+                y={pt.y - 10}
+                textAnchor="middle"
+                fill="var(--ink-primary)"
+                fontSize="11"
+                fontWeight="600"
+                fontFamily="var(--font-mono)"
+              >
+                {meta.format(pt.val)}
+              </text>
+              <text
+                x={pt.x}
+                y={height - 10}
+                textAnchor={isLast ? 'end' : 'middle'}
+                fill="var(--ink-secondary)"
+                fontSize="10.5"
+              >
+                {label}
+              </text>
+            </g>
+          );
+        })}
       </svg>
     </div>
   );
