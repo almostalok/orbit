@@ -42,6 +42,7 @@
 
   --chart-secondary: #264B73;
   --focus-ring: #16191D;
+  --shadow-summary: 0 3px 12px rgba(22, 25, 29, 0.07);
   --shadow-float: 0 10px 28px rgba(22, 25, 29, 0.14);
 }
 
@@ -71,5 +72,6 @@
 
   --chart-secondary: #7AB3EB;
   --focus-ring: #F2EFE9;
+  --shadow-summary: 0 4px 14px rgba(0, 0, 0, 0.30);
   --shadow-float: 0 12px 32px rgba(0, 0, 0, 0.45);
 }

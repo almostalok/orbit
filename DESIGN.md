@@ -47,6 +47,6 @@ All foreground/background pairs are verified to satisfy WCAG AA (>= 4.5:1 normal
 ## Visual Craft & Decisions (Purpose-Gate Record)
 
 - **No decorative badges or emojis:** Badges exist strictly for real placement status, backlog alerts, active filter counts, and the explicit `[SAMPLE DATASET]` banner.
-- **No gradient backdrops or glow:** Depth comes from solid paper/surface contrast, crisp `1px` rules, and a single subtle elevation shadow on active modals/comparison docks (`R-12`).
+- **No gradient backdrops or glow:** Depth comes from solid paper/surface contrast, crisp `1px` rules, subtle `--shadow-summary` elevation on primary trajectory summary panels (`.surface-summary`) to distinguish them from flat domain ledgers (`.surface`), and `--shadow-float` reserved for active modals and comparison docks (`R-12`, `R-31`).
 - **Identity Motif:** Custom geometric Orbit SVG emblem (two intersecting orbital ellipses with an academic focal node) paired with numbered ledger rows (`01`, `02`, ...) and vertical rule accents on active states (`R-01` functional active marker).
 - **Honest Assets (`R-23`, `R-38`):** Student avatars are typographic monogram badges derived from initials. Any pre-seeded sample students carry `isSample: true` and trigger a persistent, clear `[SAMPLE DATASET]` indicator with one-click data clear and CSV import options.

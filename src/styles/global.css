@@ -389,6 +389,15 @@ input:disabled,
   padding: 1.25rem;
 }
 
+/* Elevation marker (R-12, R-31): lifts primary trajectory summary panels above flat domain ledgers. */
+.surface-summary {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-control);
+  border-radius: var(--radius-md);
+  padding: 1.35rem;
+  box-shadow: var(--shadow-summary);
+}
+
 .recessed {
   background: var(--bg-recessed);
   border: 1px solid var(--border-hairline);

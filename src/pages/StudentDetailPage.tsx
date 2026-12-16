@@ -510,7 +510,7 @@ export function StudentDetailPage() {
 
       {/* Top Grid: Composite Index Breakdown + Longitudinal Trajectory Chart */}
       <div className="profile-top-grid">
-        <section className="surface" aria-label="Score Breakdown">
+        <section className="surface-summary" aria-label="Score Breakdown">
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline' }}>
             <div>
               <div className="student-meta">Composite Talent Score</div>
@@ -590,7 +590,7 @@ export function StudentDetailPage() {
           </form>
         </section>
 
-        <section className="surface" aria-label="Growth Timeline">
+        <section className="surface-summary" aria-label="Growth Timeline">
           <StudentGrowthChart snapshots={snapshots} />
         </section>
       </div>
